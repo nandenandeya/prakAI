@@ -10,8 +10,8 @@ import io
 #  PAGE CONFIG
 # ─────────────────────────────────────────────
 st.set_page_config(
-    page_title="🎨 Color Palette Extractor",
-    page_icon="🎨",
+    page_title=" Color Palette Extractor",
+    page_icon="",
     layout="wide",
 )
 
@@ -262,7 +262,7 @@ def plot_pixel_scatter(pixel_sample, colors, labels, k):
 #  MAIN APP
 # ─────────────────────────────────────────────
 
-st.markdown("<h1>🎨 Color Palette Extractor</h1>", unsafe_allow_html=True)
+st.markdown("<h1>Color Palette Extractor</h1>", unsafe_allow_html=True)
 st.markdown(
     '<p class="subtitle">Ekstrak palet warna dominan dari gambar menggunakan <strong>K-Means Clustering</strong></p>',
     unsafe_allow_html=True
@@ -278,7 +278,7 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.markdown("### 📖 Tentang K-Means")
+    st.markdown("### Tentang K-Means")
     st.markdown("""
     <div class="info-box">
     <b>Cara kerja:</b><br>
@@ -289,7 +289,7 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
     st.markdown("---")
-    st.markdown("### 📚 Materi Terkait")
+    st.markdown("### Materi Terkait")
     st.markdown("""
     <div class="info-box">
     Algoritma ini merupakan bagian dari <b>Unsupervised Learning</b>.<br><br>
@@ -306,14 +306,14 @@ with st.sidebar:
 col_upload, col_spacer = st.columns([2, 1])
 with col_upload:
     uploaded_file = st.file_uploader(
-        "📁 Upload gambar (JPG / PNG / WEBP)",
+        "Upload gambar (JPG / PNG / WEBP)",
         type=["jpg", "jpeg", "png", "webp"]
     )
 
 if uploaded_file is None:
     st.markdown("""
     <div style="text-align:center; padding: 3rem; color: #4a5568;">
-        <div style="font-size: 4rem;">🖼️</div>
+        <div style="font-size: 4rem;"></div>
         <div style="font-size: 1.1rem; margin-top: 1rem;">Upload gambar untuk mulai mengekstrak palet warna</div>
         <div style="font-size: 0.85rem; margin-top: 0.5rem; color: #2d3748;">
             Gambar apa saja bisa: foto alam, produk, fashion, dll.
@@ -325,7 +325,7 @@ if uploaded_file is None:
 # ── Process Image ─────────────────────────────
 image = Image.open(uploaded_file)
 
-with st.spinner("🔄 Menjalankan K-Means Clustering... sedang iterasi mencari centroid terbaik..."):
+with st.spinner("Menjalankan K-Means Clustering... sedang iterasi mencari centroid terbaik..."):
     colors, labels, proportions, inertias, k_range, pixel_sample = extract_colors(image, k_value)
 
 # ── Layout Hasil ──────────────────────────────
@@ -334,7 +334,7 @@ col_img, col_palette = st.columns([1.2, 1])
 
 # Kolom kiri: Gambar asli
 with col_img:
-    st.markdown('<div class="section-header">📸 Gambar Input</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">Gambar Input</div>', unsafe_allow_html=True)
     st.image(image, use_container_width=True)
 
     # Info gambar
@@ -358,7 +358,7 @@ with col_img:
 
 # Kolom kanan: Palet warna
 with col_palette:
-    st.markdown('<div class="section-header">🎨 Palet Warna Dominan</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">Palet Warna Dominan</div>', unsafe_allow_html=True)
 
     # Palette bar (blok warna penuh)
     palette_html = '<div style="display:flex; border-radius:12px; overflow:hidden; height:60px; margin-bottom:1.2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">'
@@ -396,7 +396,7 @@ with col_palette:
 
 # ── Visualisasi K-Means ───────────────────────
 st.markdown("---")
-st.markdown('<div class="section-header">📊 Visualisasi Proses K-Means</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-header">Visualisasi Proses K-Means</div>', unsafe_allow_html=True)
 
 col_elbow, col_scatter = st.columns(2)
 
@@ -428,7 +428,7 @@ with col_scatter:
 
 # ── Segmented Image ───────────────────────────
 st.markdown("---")
-st.markdown('<div class="section-header">🖼️ Gambar Tersegmentasi (Hasil K-Means)</div>', unsafe_allow_html=True)
+st.markdown('<div class="section-header">Gambar Tersegmentasi (Hasil K-Means)</div>', unsafe_allow_html=True)
 
 st.markdown("""
 <div class="info-box">
@@ -476,7 +476,7 @@ with col_dl1:
     buf = io.BytesIO()
     palette_img.save(buf, format="PNG")
     st.download_button(
-        label="⬇️ Download Palet Warna (PNG)",
+        label="Download Palet Warna (PNG)",
         data=buf.getvalue(),
         file_name="color_palette.png",
         mime="image/png",
@@ -490,7 +490,7 @@ with col_dl2:
         for i, (c, p) in enumerate(zip(colors, proportions))
     ])
     st.download_button(
-        label="⬇️ Download Kode Warna (TXT)",
+        label="Download Kode Warna (TXT)",
         data=hex_text,
         file_name="color_codes.txt",
         mime="text/plain",
