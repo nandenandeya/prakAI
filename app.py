@@ -10,7 +10,7 @@ import io
 #  PAGE CONFIG
 # ─────────────────────────────────────────────
 st.set_page_config(
-    page_title=" Color Palette Extractor",
+    page_title=" Nande - Color Palette Extractor",
     page_icon="",
     layout="wide",
 )
@@ -501,7 +501,7 @@ with col_dl2:
 st.markdown("---")
 st.markdown("""
 <div style="text-align:center; color:#4a5568; font-size:0.8rem; padding:1rem;">
-    🎨 Color Palette Extractor &nbsp;|&nbsp; K-Means Clustering &nbsp;|&nbsp; 
+    Color Palette Extractor &nbsp;|&nbsp; K-Means Clustering &nbsp;|&nbsp; 
     Artificial Intelligence — Pertemuan #11 &nbsp;|&nbsp; 2026
 </div>
 """, unsafe_allow_html=True)
